@@ -1,4 +1,5 @@
 mod day01;
+mod day02;
 
 use std::{env, fs, process::ExitCode};
 
@@ -28,12 +29,14 @@ fn run() -> Result<(), String> {
     let solver: Solver = match (day, part) {
         (1, 1) => day01::part1,
         (1, 2) => day01::part2,
+        (2, 1) => day02::part1,
+        (2, 2) => day02::part2,
         _ => return Err(format!("Day {day:02} is not registered yet")),
     };
 
     let input =
         fs::read_to_string(&path).map_err(|error| format!("Cannot read {path}: {error}"))?;
-    println!("{}", solver(&input));
+    println!("{}", solver(&input.trim()));
     Ok(())
 }
 
