@@ -1,0 +1,52 @@
+mod day01;
+
+use std::{env, fs, process::ExitCode};
+
+type Solver = fn(&str) -> String;
+
+fn run() -> Result<(), String> {
+    let args: Vec<_> = env::args().skip(1).collect();
+    let [day, part, rest @ ..] = args.as_slice() else {
+        return Err(usage());
+    };
+    let day = day
+        .parse::<u8>()
+        .ok()
+        .filter(|day| (1..=25).contains(day))
+        .ok_or_else(usage)?;
+    let part = part
+        .parse::<u8>()
+        .ok()
+        .filter(|part| (1..=2).contains(part))
+        .ok_or_else(usage)?;
+    let path = match rest {
+        [] => format!("inputs/day{day:02}.txt"),
+        [path] => path.clone(),
+        _ => return Err(usage()),
+    };
+
+    let solver: Solver = match (day, part) {
+        (1, 1) => day01::part1,
+        (1, 2) => day01::part2,
+        _ => return Err(format!("Day {day:02} is not registered yet")),
+    };
+
+    let input =
+        fs::read_to_string(&path).map_err(|error| format!("Cannot read {path}: {error}"))?;
+    println!("{}", solver(&input));
+    Ok(())
+}
+
+fn usage() -> String {
+    "Usage: cargo run -- <day 1-25> <part 1-2> [input-file]".into()
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
+        }
+    }
+}

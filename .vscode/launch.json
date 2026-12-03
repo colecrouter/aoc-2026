@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AoC 2026",
+      "type": "lldb-dap",
+      "request": "launch",
+      "args": [
+        "${input:day}",
+        "${input:part}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build AoC 2026",
+      "program": "${workspaceFolder}/target/debug/aoc-2026",
+      "windows": {
+        "program": "${workspaceFolder}/target/debug/aoc-2026.exe"
+      },
+      "linux": {
+        "debugAdapterExecutable": "/usr/bin/lldb-dap-18",
+        "debugAdapterEnv": {
+          "DEBUGINFOD_URLS": ""
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Puzzle day (1–25)",
+      "default": "1"
+    },
+    {
+      "id": "part",
+      "type": "pickString",
+      "description": "Puzzle part",
+      "options": [
+        "1",
+        "2"
+      ],
+      "default": "1"
+    }
+  ]
+}

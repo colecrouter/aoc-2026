@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build AoC 2026",
+      "type": "process",
+      "command": "cargo",
+      "args": ["build", "--bin", "aoc-2026", "--target-dir", "target"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$rustc"]
+    }
+  ]
+}
