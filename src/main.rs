@@ -1,6 +1,7 @@
 mod day01;
 mod day02;
 mod day03;
+mod day04;
 
 use std::{env, fs, process::ExitCode};
 
@@ -34,6 +35,8 @@ fn run() -> Result<(), String> {
         (2, 2) => day02::part2,
         (3, 1) => day03::part1,
         (3, 2) => day03::part2,
+        (4, 1) => day04::part1,
+        (4, 2) => day04::part2,
         _ => return Err(format!("Day {day:02} is not registered yet")),
     };
 
