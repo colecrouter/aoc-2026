@@ -5,6 +5,7 @@ mod day04;
 mod day05;
 mod day06;
 mod day07;
+mod day08;
 use std::{env, fs, process::ExitCode};
 
 type Solver = fn(&str) -> String;
@@ -45,6 +46,8 @@ fn run() -> Result<(), String> {
         (6, 2) => day06::part2,
         (7, 1) => day07::part1,
         (7, 2) => day07::part2,
+        (8, 1) => day08::part1,
+        (8, 2) => day08::part2,
 
         _ => return Err(format!("Day {day:02} is not registered yet")),
     };
